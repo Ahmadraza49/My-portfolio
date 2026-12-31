@@ -15,10 +15,10 @@ export default function Contact() {
 
     emailjs
       .sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_vn68tbq",
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_7h2s4h1",
         form.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "CfK4g_CABeHOuxk02"
       )
       .then(
         () => {
