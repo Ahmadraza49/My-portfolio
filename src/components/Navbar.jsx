@@ -1,17 +1,33 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 import { FaBars, FaTimes } from "react-icons/fa";
+
+const links = [
+  "home",
+  "about",
+  "skills",
+  "experience",
+  "services",
+  "projects",
+  "contact",
+];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState("home");
 
-  const links = [
-    "home",
-    "about",
-    "experience",
-    "services",
-    "projects",
-    "contact",
-  ];
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    links.forEach((l) => {
+      const el = document.getElementById(l);
+      if (el) obs.observe(el);
+    });
+    return () => obs.disconnect();
+  }, []);
 
   return (
     <header className="fixed top-0 right-0 left-0 lg:left-[360px] z-50">
@@ -29,29 +45,36 @@ export default function Navbar() {
               <a
                 key={link}
                 href={`#${link}`}
-                className="hover:text-blue-400 transition"
+                className={`hover:text-green-400 transition ${active === link ? "text-green-400 font-semibold" : ""}`}
               >
                 {link.charAt(0).toUpperCase() + link.slice(1)}
               </a>
             ))}
 
+            <ThemeToggle />
+
             {/* Download CV Button */}
             <a
               href="/Ahmad_info.pdf"
               download
-              className="ml-4 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-500 transition"
+              className="ml-4 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition"
             >
               Download CV
             </a>
           </nav>
 
           {/* Mobile Button */}
+          <div className="md:hidden flex items-center gap-3">
+          <ThemeToggle />
           <button
-            className="md:hidden text-2xl"
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            className="text-2xl"
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <FaTimes /> : <FaBars />}
           </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}

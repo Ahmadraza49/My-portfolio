@@ -1,4 +1,37 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+
+const roles = ["MERN Stack Developer", "React Developer", "Node.js Developer", "Freelancer"];
+
+function Typing() {
+  const [i, setI] = useState(0);
+  const [text, setText] = useState("");
+  const [del, setDel] = useState(false);
+
+  useEffect(() => {
+    const word = roles[i];
+    const t = setTimeout(() => {
+      if (!del) {
+        setText(word.slice(0, text.length + 1));
+        if (text.length + 1 === word.length) setTimeout(() => setDel(true), 1200);
+      } else {
+        setText(word.slice(0, text.length - 1));
+        if (text.length - 1 === 0) {
+          setDel(false);
+          setI((i + 1) % roles.length);
+        }
+      }
+    }, del ? 40 : 80);
+    return () => clearTimeout(t);
+  }, [text, del, i]);
+
+  return (
+    <span className="text-green-400">
+      {text}
+      <span className="animate-pulse">|</span>
+    </span>
+  );
+}
 
 export default function Hero() {
   return (
@@ -34,6 +67,10 @@ lg:pt-0
           <br />
           Web Space
         </motion.h1>
+
+        <p className="text-2xl md:text-3xl font-semibold mt-4 h-10">
+          I am a <Typing />
+        </p>
 
         <motion.p
           initial={{ opacity: 0 }}

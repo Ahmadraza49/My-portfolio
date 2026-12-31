@@ -15,15 +15,15 @@ Available For Freelance Projects
 
         <div className="flex gap-5 text-xl">
 
-          <a href="https://github.com/Ahmadraza49">
+          <a href="https://github.com/Ahmadraza49" aria-label="GitHub" target="_blank" rel="noreferrer">
             <FaGithub />
           </a>
 
-          <a href="https://linkedin.com/in/ahmad-raza-883176334">
+          <a href="https://linkedin.com/in/ahmad-raza-883176334" aria-label="LinkedIn" target="_blank" rel="noreferrer">
             <FaLinkedin />
           </a>
 
-          <a href="https://web.facebook.com/ahmad.chaudhry.328468/">
+          <a href="https://web.facebook.com/ahmad.chaudhry.328468/" aria-label="Facebook" target="_blank" rel="noreferrer">
             <FaFacebook />
           </a>
 

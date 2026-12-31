@@ -35,9 +35,9 @@ export default function Sidebar() {
         </p>
 
         <div className="flex justify-center gap-4 mt-5 text-lg">
-          <a href="https://github.com/Ahmadraza49"><FaGithub /></a>
-          <a href="https://linkedin.com/in/ahmad-raza-883176334"><FaLinkedin /></a>
-          <a href="https://web.facebook.com/ahmad.chaudhry.328468/"><FaFacebook /></a>
+          <a href="https://github.com/Ahmadraza49" aria-label="GitHub" target="_blank" rel="noreferrer"><FaGithub /></a>
+          <a href="https://linkedin.com/in/ahmad-raza-883176334" aria-label="LinkedIn" target="_blank" rel="noreferrer"><FaLinkedin /></a>
+          <a href="https://web.facebook.com/ahmad.chaudhry.328468/" aria-label="Facebook" target="_blank" rel="noreferrer"><FaFacebook /></a>
         </div>
 
         <div className="mt-8 border-t border-white/10 pt-5 space-y-3 text-sm">
